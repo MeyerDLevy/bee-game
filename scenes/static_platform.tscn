@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://cstaticpl0001"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_deck"]
+size = Vector3(20, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_deck"]
+size = Vector3(20, 0.5, 10)
+
+[node name="StaticPlatform" type="StaticBody3D" groups=["ships"]]
+
+[node name="DeckMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_deck")
+
+[node name="DeckCollider" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_deck")

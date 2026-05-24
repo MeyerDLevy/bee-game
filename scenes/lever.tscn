@@ -1,0 +1,59 @@
+[gd_scene format=3 uid="uid://clever0bee0001"]
+
+[ext_resource type="Script" uid="uid://ddsmln5j6j6w7" path="res://scripts/lever_control.gd" id="1_lever"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_base"]
+top_radius = 0.08
+bottom_radius = 0.08
+height = 0.1
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_pole"]
+top_radius = 0.04
+bottom_radius = 0.04
+height = 0.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_knob"]
+radius = 0.08
+height = 0.16
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_grab"]
+radius = 0.15
+height = 0.9
+
+[sub_resource type="SceneReplicationConfig" id="ReplicationConfig_lever"]
+properties/0/path = NodePath(".:current_angle")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:grabbed_by_peer")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Lever" type="Node3D"]
+script = ExtResource("1_lever")
+
+[node name="Base" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.05, 0)
+mesh = SubResource("CylinderMesh_base")
+
+[node name="PoleMesh" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+
+[node name="Pole" type="MeshInstance3D" parent="PoleMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.4, 0)
+mesh = SubResource("CylinderMesh_pole")
+
+[node name="Knob" type="MeshInstance3D" parent="PoleMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0)
+mesh = SubResource("SphereMesh_knob")
+
+[node name="GrabZone" type="StaticBody3D" parent="PoleMesh"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="PoleMesh/GrabZone"]
+shape = SubResource("CapsuleShape3D_grab")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("ReplicationConfig_lever")

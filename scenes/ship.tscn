@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://dyp5wnuyo1uah"]
+
+[ext_resource type="Script" uid="uid://fk37r48qcqv8" path="res://scripts/ship.gd" id="1_ship"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_03b2l"]
+size = Vector3(20, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_q631a"]
+size = Vector3(20, 0.5, 10)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ship"]
+properties/0/path = NodePath(".:net_orbit_angle")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:net_spin_angle")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+
+[node name="Ship" type="AnimatableBody3D" unique_id=1276830592]
+script = ExtResource("1_ship")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="." unique_id=317118711]
+mesh = SubResource("BoxMesh_03b2l")
+
+[node name="DeckCollider" type="CollisionShape3D" parent="." unique_id=388936161]
+shape = SubResource("BoxShape3D_q631a")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=900000002]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_ship")

@@ -1,0 +1,64 @@
+[gd_scene format=3 uid="uid://dmainmenu0001"]
+
+[ext_resource type="Script" uid="uid://binfnl6u8cpy1" path="res://scripts/main_menu.gd" id="1_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.12, 0.13, 0.18, 1)
+
+[node name="Panel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -160.0
+offset_top = -120.0
+offset_right = 160.0
+offset_bottom = 120.0
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Panel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 20.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = -20.0
+theme_override_constants/separation = 12
+
+[node name="TitleLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "🐝 Bee Game"
+horizontal_alignment = 1
+
+[node name="HostButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Host (localhost:9999)"
+
+[node name="JoinButton" type="Button" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Join localhost"
+
+[node name="StatusLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Idle"
+horizontal_alignment = 1
+
+[node name="HintLabel" type="Label" parent="Panel/VBoxContainer"]
+layout_mode = 2
+text = "Run two copies of the game.\nOne hosts, one joins."
+horizontal_alignment = 1
+autowrap_mode = 2

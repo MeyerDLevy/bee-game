@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://c80c7dh8p08gh"]
+
+[ext_resource type="Script" uid="uid://dmto0bbq5yrmc" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://da5t4ppx8cpbl" path="res://scripts/baton.gd" id="2_g2els"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_g2els"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_qhqgy"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="BoxMesh" id="BoxMesh_qhqgy"]
+size = Vector3(0.1, 0.1, 1)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dqkch"]
+size = Vector3(0.6, 0.6, 1.4)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_player"]
+properties/0/path = NodePath(".:net_position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:net_velocity")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:net_rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:net_head_rotation")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[node name="Player" type="CharacterBody3D" unique_id=144362378]
+script = ExtResource("1_3vyb7")
+
+[node name="Capsule" type="CollisionShape3D" parent="." unique_id=1941398351]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("CapsuleShape3D_g2els")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1092869765]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("CapsuleMesh_qhqgy")
+
+[node name="Head" type="Node3D" parent="." unique_id=1604836925]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.6, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=1251556984]
+current = true
+fov = 90.0
+
+[node name="BatonRig" type="Node3D" parent="Head" unique_id=255852344]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.4, -0.4, -0.4)
+script = ExtResource("2_g2els")
+
+[node name="BatonMesh" type="MeshInstance3D" parent="Head/BatonRig" unique_id=2138379692]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.5)
+mesh = SubResource("BoxMesh_qhqgy")
+
+[node name="HitArea" type="Area3D" parent="Head/BatonRig" unique_id=416486719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.7)
+monitoring = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Head/BatonRig/HitArea" unique_id=583403547]
+shape = SubResource("BoxShape3D_dqkch")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=900000001]
+root_path = NodePath("..")
+replication_config = SubResource("SceneReplicationConfig_player")

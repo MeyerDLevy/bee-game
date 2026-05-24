@@ -1,0 +1,71 @@
+[gd_scene format=3 uid="uid://cdrship0bee001"]
+
+[ext_resource type="Script" uid="uid://pyf85qu4xw10" path="res://scripts/driveable_ship.gd" id="1_ship"]
+[ext_resource type="PackedScene" uid="uid://cwheel0bee0001" path="res://scenes/wheel.tscn" id="2_wheel"]
+[ext_resource type="PackedScene" uid="uid://clever0bee0001" path="res://scenes/lever.tscn" id="3_lever"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_deck"]
+size = Vector3(20, 0.5, 10)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_deck"]
+size = Vector3(20, 0.5, 10)
+
+[sub_resource type="SceneReplicationConfig" id="ReplicationConfig_dship"]
+properties/0/path = NodePath(".:net_position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:net_rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:net_linear_velocity")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+properties/3/path = NodePath(".:net_yaw_velocity")
+properties/3/spawn = true
+properties/3/replication_mode = 1
+
+[node name="DriveableShip" type="AnimatableBody3D"]
+script = ExtResource("1_ship")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_deck")
+
+[node name="DeckCollider" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_deck")
+
+[node name="Wheel" parent="." instance=ExtResource("2_wheel")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.25, -3.5)
+
+[node name="WheelLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.95, -3.5)
+text = "STEERING"
+font_size = 48
+outline_size = 8
+billboard = 1
+pixel_size = 0.005
+
+[node name="LeverAlt" parent="." instance=ExtResource("3_lever")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.25, -3.5)
+
+[node name="LeverAltLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 1.4, -3.5)
+text = "ALTITUDE"
+font_size = 36
+outline_size = 6
+billboard = 1
+pixel_size = 0.005
+
+[node name="LeverThr" parent="." instance=ExtResource("3_lever")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 0.25, -3.5)
+
+[node name="LeverThrLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.8, 1.4, -3.5)
+text = "THROTTLE"
+font_size = 36
+outline_size = 6
+billboard = 1
+pixel_size = 0.005
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+root_path = NodePath("..")
+replication_config = SubResource("ReplicationConfig_dship")
